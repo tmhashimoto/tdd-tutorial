@@ -35,6 +35,15 @@ for _ in $(seq 50); do
   sleep 0.1
 done
 
+# ポートが使用中だと、サーバーは起動に失敗して終了する。
+# その場合は別のプロセスに対してテストが流れてしまうので、ここで止める。
+sleep 0.3
+if ! kill -0 "$pid" 2>/dev/null; then
+  echo "error: サーバーが起動しませんでした。ポート $port が使用中かもしれません。" >&2
+  echo "       PORT=18080 のように別のポートを指定して、もう一度実行してください。" >&2
+  exit 1
+fi
+
 if ! hurl --test --variable "base_url=http://127.0.0.1:$port" "$step"/*.hurl; then
   status=1
 fi

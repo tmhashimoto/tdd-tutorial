@@ -6,7 +6,7 @@ Go と Gin で、ログインと TODO の API を作ります。API はトーク
 
 - HTTP のメソッドとステータスコード（200、201、401、404）が分かる。
 - Go は雰囲気で読めればよい。
-- Go 1.22 以上と [Hurl](https://hurl.dev/docs/installation.html)。
+- Go 1.27.4 と [Hurl](https://hurl.dev/docs/installation.html)。
 
 ## 実行方法
 
@@ -201,9 +201,34 @@ func TestLoginWithWrongPasswordFails(t *testing.T) {
 - ユーザーは `alice` 1 人の固定値。
 - 本番では、データベースとパスワードのハッシュ化が必要になる。
 
+## 設計判断（ADR）
+
+「なぜこの作りなのか」は、[docs/adr](docs/adr/README.md) に ADR（Architecture Decision Record、設計判断の記録）として残しています。
+
+ADR は、1 つの判断につき 1 つのファイルです。次の 4 項目で書いています。
+
+- **背景**: なぜ決める必要があったか。
+- **決定**: 何を選んだか。
+- **代替案**: 検討して選ばなかったもの。
+- **結果**: 得られること、引き受けること。
+
+この教材の主な判断は次のとおりです。
+
+| 番号 | 判断 |
+| --- | --- |
+| [0002](docs/adr/0002-use-go-and-gin.md) | Go 1.27.4 と Gin で作る |
+| [0003](docs/adr/0003-use-hurl-and-go-test.md) | E2E は Hurl、単体は Go の testing |
+| [0004](docs/adr/0004-token-auth-via-login.md) | `POST /login` で得たトークンで守る |
+| [0005](docs/adr/0005-in-memory-storage.md) | データはメモリに保存する |
+| [0006](docs/adr/0006-unit-tests-only-for-judgment.md) | 単体テストは判断を持つ部品にだけ書く |
+| [0007](docs/adr/0007-run-script-runs-both-tests.md) | `run.sh` で両方のテストを実行する |
+
+判断を変えるときは、古い ADR を書き換えず、新しい ADR を追加します。古い ADR のステータスを「置き換え済み」に変え、新しい番号を書きます。
+
 ## ファイル
 
 - [AGENTS.md](AGENTS.md): AI に渡す作業ルール。
 - [docs/cheatsheet.md](docs/cheatsheet.md): サイクル、依頼文の型、Hurl と Go テストの最小の形、レビューで見ること。
+- [docs/adr](docs/adr/README.md): 設計判断の記録（ADR）。
 - [examples/todo-api/run.sh](examples/todo-api/run.sh): ステップを指定して、単体テストと E2E テストを実行する。
 - [examples/todo-api/step01](examples/todo-api/step01) から [step06](examples/todo-api/step06): 途中状態。step06 が完成形。

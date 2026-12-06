@@ -1,6 +1,6 @@
 module example.com/todo-api
 
-go 1.22
+go 1.27.4
 
 require github.com/gin-gonic/gin v1.10.0
 
